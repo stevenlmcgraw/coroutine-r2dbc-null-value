@@ -1,0 +1,69 @@
+micronaut:
+  application:
+    name: coroutine-r2dbc-null-value
+  netty:
+    event-loops:
+      app-server:
+        num-threads: 16
+        io-ratio: 60
+        prefer-native-transport: true
+        shutdown-quiet-period: 5s
+        shutdown-timeout: 5s
+  server:
+    netty:
+      parent:
+        event-loop-group: app-server
+      worker:
+        event-loop-group: app-server
+      use-native-transport: true
+    port: 8080
+
+netty:
+  default:
+    allocator:
+      max-order: 3
+
+r2dbc:
+  datasources:
+    default:
+      dialect: postgres
+      host: localhost
+      port: 5432
+      ssl: false
+      database: postgres
+      username: test
+      password: test
+      options:
+        acquireRetry:
+        applicationName: coroutine-r2dbc-null-value
+        driver: pool
+        idle_in_transaction_session_timeout: 3000
+        initialSize: 1
+        lockWaitTimeout: PT3S
+        maxAcquireTime: PT5S
+        maxCreateConnectionTime: PT2S
+        maxIdleTime: PT5M
+        maxLifeTime: PT10M
+        maxSize: 2
+        poolName: r2dbc
+        protocol: postgres
+        registerJmx: False
+        schema: example
+        sslMode: DISABLE
+        statementTimeout: PT5S
+        validationDepth: local
+        validationQuery: SELECT 1
+      packages:
+        - com.example.model
+
+flyway:
+  datasources:
+    default:
+      enabled: false
+      clean-disabled: false
+      default-schema: example
+      host: localhost
+      port: 5432
+      database: postgres
+      user: test
+      password: test
